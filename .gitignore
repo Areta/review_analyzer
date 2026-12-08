@@ -5,3 +5,6 @@ __pycache__/
 .env
 .pytest_cache/
 results/*.csv
+results/*.npy
+results/*.json
+t.py

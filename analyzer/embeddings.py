@@ -1,5 +1,5 @@
 """Turn texts into vectors (embeddings)."""
-import numpy as np
+import numpy as np,os
 
 
 def get_embeddings(texts, backend="ollama", model="nomic-embed-text"):
@@ -10,9 +10,16 @@ def get_embeddings(texts, backend="ollama", model="nomic-embed-text"):
                       is used for quick tests, but it is NOT semantic: it only sees shared words.
     """
     if backend == "ollama":
-        from langchain_ollama import OllamaEmbeddings
-
-        return np.array(OllamaEmbeddings(model=model).embed_documents(list(texts)))
+       
+    
+        if os.path.exists("results/vectors.npy"):
+            return np.load("results/vectors.npy")
+        else:
+            from langchain_ollama import OllamaEmbeddings
+            
+            vectors =  np.array(OllamaEmbeddings(model=model).embed_documents(list(texts)))
+            np.save("results/vectors.npy", vectors)
+            return vectors
 
     if backend == "tfidf":
         from sklearn.decomposition import TruncatedSVD
